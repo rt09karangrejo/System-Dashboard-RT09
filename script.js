@@ -1594,3 +1594,49 @@ function showToast(message) {
   const sidebar = document.getElementById('sidebar');
   if (sidebar) sidebar.classList.toggle('collapsed');
 }
+// ===== TOOLTIP DINAMIS SAAT SIDEBAR COLLAPSED =====
+document.addEventListener('DOMContentLoaded', () => {
+  const tooltip = document.createElement('div');
+  tooltip.id = 'custom-tooltip';
+  tooltip.style.cssText = `
+    position: fixed;
+    background: rgba(15, 23, 42, 0.96);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(56,189,248,0.35);
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    display: none;
+  `;
+  document.body.appendChild(tooltip);
+
+  document.querySelectorAll('.sidebar .menu li[data-page]').forEach(li => {
+    li.addEventListener('mouseenter', (e) => {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar || !sidebar.classList.contains('collapsed')) return;
+
+      const text = li.getAttribute('data-tooltip') || li.querySelector('span')?.innerText || li.innerText.trim();
+      if (!text) return;
+
+      const rect = li.getBoundingClientRect();
+      tooltip.innerText = text;
+      tooltip.style.display = 'block';
+      tooltip.style.left = (rect.right + 14) + 'px';
+      tooltip.style.top = (rect.top + rect.height / 2) + 'px';
+      tooltip.style.transform = 'translateY(-50%)';
+      setTimeout(() => tooltip.style.opacity = '1', 10);
+    });
+
+    li.addEventListener('mouseleave', () => {
+      tooltip.style.opacity = '0';
+      setTimeout(() => tooltip.style.display = 'none', 150);
+    });
+  });
+});
