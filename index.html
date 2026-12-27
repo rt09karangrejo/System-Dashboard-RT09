@@ -57,28 +57,28 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
   <div class="logo" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px;">
-    <!-- Ikon Profil di kiri -->
     <i class="fas fa-user-circle" id="sidebar-profile" style="font-size: 28px; color: #38bdf8; cursor:pointer;" title="Profil"></i>
-
-    <!-- Tombol Hide Menu di kanan -->
     <button class="sidebar-toggle" onclick="toggleSidebar()" title="Hide/Show Menu">
       <i class="fas fa-bars"></i>
     </button>
   </div>
 
   <ul class="menu">
-    <li class="active" data-page="home"><i class="fas fa-home"></i> <span>Home</span></li>
+    <li class="active" data-page="home" data-tooltip="Home"><i class="fas fa-home"></i> <span>Home</span></li>
+    
     <li class="menu-category">DASHBOARD & REPORT</li>
-    <li data-page="dashboard"><i class="fas fa-chart-line"></i> <span>Dashboard</span></li>
-    <li data-page="laporan"><i class="fas fa-file-alt"></i> <span>Laporan Keuangan RT</span></li>
+    <li data-page="dashboard" data-tooltip="Dashboard"><i class="fas fa-chart-line"></i> <span>Dashboard</span></li>
+    <li data-page="laporan" data-tooltip="Laporan Keuangan RT"><i class="fas fa-file-alt"></i> <span>Laporan Keuangan RT</span></li>
+    
     <li class="menu-category">MASTER INPUT DATA</li>
-    <li data-page="warga"><i class="fas fa-users"></i> <span>Data Warga</span></li>
-    <li data-page="kk"><i class="fas fa-id-card"></i> <span>Data KK</span></li>
-    <li data-page="iuran"><i class="fas fa-money-bill-wave"></i> <span>Iuran</span></li>
+    <li data-page="warga" data-tooltip="Data Warga"><i class="fas fa-users"></i> <span>Data Warga</span></li>
+    <li data-page="kk" data-tooltip="Data KK"><i class="fas fa-id-card"></i> <span>Data KK</span></li>
+    <li data-page="iuran" data-tooltip="Iuran"><i class="fas fa-money-bill-wave"></i> <span>Iuran</span></li>
+    
     <li class="menu-category">FORM & INFORMATION KEGIATAN</li>
-    <li data-page="pengumuman"><i class="fas fa-bullhorn"></i> <span>Pengumuman</span></li>
-    <li data-page="surat"><i class="fas fa-envelope"></i> <span>Surat Pengantar</span></li>
-    <li data-page="pengaduan"><i class="fas fa-exclamation-circle"></i> <span>Pengaduan Warga</span></li>
+    <li data-page="pengumuman" data-tooltip="Pengumuman"><i class="fas fa-bullhorn"></i> <span>Pengumuman</span></li>
+    <li data-page="surat" data-tooltip="Surat Pengantar"><i class="fas fa-envelope"></i> <span>Surat Pengantar</span></li>
+    <li data-page="pengaduan" data-tooltip="Pengaduan Warga"><i class="fas fa-exclamation-circle"></i> <span>Pengaduan Warga</span></li>
   </ul>
 </aside>
 
