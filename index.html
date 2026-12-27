@@ -55,55 +55,58 @@
   <!-- ================= BUNGKUSAN APLIKASI ================= -->
   <div id="app-content" style="display: none;">
     <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="logo">
-        <img src="balikpapanMascot.png" alt="Logo" style="width: 30px; height: auto;">
-        <h2>RT 09 / Kelurahan Karang Rejo</h2>
-      </div>
-      <ul class="menu">
-        <li class="active" data-page="home"><i class="fas fa-home"></i> Home</li>
-        <li class="menu-category">DASHBOARD & REPORT</li>
-        <li data-page="dashboard"><i class="fas fa-chart-line"></i> Dashboard</li>
-        <li data-page="laporan"><i class="fas fa-file-alt"></i> Laporan Keuangan RT</li>
-        <li class="menu-category">MASTER INPUT DATA</li>
-        <li data-page="warga"><i class="fas fa-users"></i> Data Warga</li>
-        <li data-page="kk"><i class="fas fa-id-card"></i> Data KK</li>
-        <li data-page="iuran"><i class="fas fa-money-bill-wave"></i> Iuran</li>
-        <li class="menu-category">FORM & INFORMATION KEGIATAN</li>
-        <li data-page="pengumuman"><i class="fas fa-bullhorn"></i> Pengumuman</li>
-        <li data-page="surat"><i class="fas fa-envelope"></i> Surat Pengantar</li>
-        <li data-page="pengaduan"><i class="fas fa-exclamation-circle"></i> Pengaduan Warga</li>
-      </ul>
-    </aside>
+    <aside class="sidebar" id="sidebar">
+  <div class="logo" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <img src="balikpapanMascot.png" alt="Logo" style="width: 30px; height: auto;">
+      <h2 style="margin:0; font-size:13px; line-height:1.2;">RT 09 / Kelurahan Karang Rejo</h2>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" title="Hide/Show Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  <ul class="menu">
+    <li class="active" data-page="home"><i class="fas fa-home"></i> <span>Home</span></li>
+    <li class="menu-category">DASHBOARD & REPORT</li>
+    <li data-page="dashboard"><i class="fas fa-chart-line"></i> <span>Dashboard</span></li>
+    <li data-page="laporan"><i class="fas fa-file-alt"></i> <span>Laporan Keuangan RT</span></li>
+    <li class="menu-category">MASTER INPUT DATA</li>
+    <li data-page="warga"><i class="fas fa-users"></i> <span>Data Warga</span></li>
+    <li data-page="kk"><i class="fas fa-id-card"></i> <span>Data KK</span></li>
+    <li data-page="iuran"><i class="fas fa-money-bill-wave"></i> <span>Iuran</span></li>
+    <li class="menu-category">FORM & INFORMATION KEGIATAN</li>
+    <li data-page="pengumuman"><i class="fas fa-bullhorn"></i> <span>Pengumuman</span></li>
+    <li data-page="surat"><i class="fas fa-envelope"></i> <span>Surat Pengantar</span></li>
+    <li data-page="pengaduan"><i class="fas fa-exclamation-circle"></i> <span>Pengaduan Warga</span></li>
+  </ul>
+</aside>
 
     <!-- Main Content -->
     <main class="main">
-            <header class="topbar" style="display: flex; justify-content: flex-end; align-items: center; padding: 15px 20px;">
-         <!-- TAMBAHKAN BARIS INI -->
-        <h1 id="page-title">Home</h1>
-        <!-- SEMUA ELEMEN DIPINDAHKAN KE SINI -->
-        <div class="user-info" style="display: flex; align-items: center; gap: 15px;">
-          
-          <!-- Kotak Pencarian -->
-  <div class="search-box" style="margin-right: 15px; cursor: pointer;" onclick="bukaPencarian()">
-  <i class="fas fa-search"></i>
-  <input type="text" id="search-menu" placeholder="Cari menu... (Ctrl+H)" readonly style="cursor: pointer;">
-          </div>
+<header class="topbar" style="display: flex; justify-content: space-between; align-items: center;">
+  <!-- KIRI: Logo + Tulisan RT + Halo -->
+ <div class="topbar-left">
+  <img src="balikpapanMascot.png" alt="Logo">
+  <div>
+    <div class="brand-text">RT 09 / Kelurahan Karang Rejo</div>
+    <div class="greeting" id="greeting-user">Halo, Admin RT</div>
+  </div>
+  <span id="page-title" style="margin-left:15px; font-weight:600; color:#ff8a3d;"></span>
+</div>
 
-          <!-- Jam Digital -->
-          <span id="live-clock" style="font-weight: 600; color: #1e293b; background: #e2e8f0; padding: 5px 10px; border-radius: 6px;"></span>
-          
-          <!-- Sapaan User -->
-          <span id="greeting-user" style="font-weight: 500; color: #475569;">Halo, Admin RT</span>
-          
-          <!-- Ikon Profil & Logout -->
-          <i class="fas fa-user-circle" style="font-size: 24px; color: #38bdf8;"></i>
-          <button class="btn-logout" onclick="logout()" title="Logout" style="background: transparent; border: none; color: #ef4444; font-size: 20px; cursor: pointer; padding: 5px;">
-            <i class="fas fa-sign-out-alt"></i>
-          </button>
-          
-        </div>
-      </header>
+  <!-- KANAN: Search, Jam, Profil, Logout -->
+  <div class="user-info" style="display: flex; align-items: center; gap: 12px;">
+    <div class="search-box" style="cursor: pointer;" onclick="bukaPencarian()">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-menu" placeholder="Cari menu... (Ctrl+H)" readonly style="cursor: pointer;">
+    </div>
+    <span id="live-clock" style="font-weight: 600; color: #e2e8f0; background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 6px;"></span>
+    <i class="fas fa-user-circle" style="font-size: 24px; color: #38bdf8;"></i>
+    <button class="btn-logout" onclick="logout()" title="Logout" style="background: transparent; border: none; color: #ef4444; font-size: 20px; cursor: pointer; padding: 5px;">
+      <i class="fas fa-sign-out-alt"></i>
+    </button>
+  </div>
+</header>
 
       <!-- ================= HALAMAN HOME ================= -->
       <section id="home" class="page active">

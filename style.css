@@ -948,3 +948,168 @@ button.btn-login:hover {
   opacity: 1 !important;
   transform: translateY(0) !important;
 }
+/* ===== GLASS DASHBOARD THEME ===== */
+:root {
+  --glass-bg: rgba(30, 30, 40, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(18px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --accent: #ff8a3d;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  background-attachment: fixed;
+  color: #e5e7eb;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Sidebar Glass */
+.sidebar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: width 0.3s ease, padding 0.3s ease;
+  width: 240px;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 72px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.sidebar.collapsed .logo h2,
+.sidebar.collapsed .menu li span,
+.sidebar.collapsed .menu-category {
+  display: none;
+}
+
+.sidebar.collapsed .menu li {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar.collapsed .menu li i {
+  margin-right: 0;
+  font-size: 18px;
+}
+
+/* Main & Topbar Glass */
+.main {
+  background: transparent;
+}
+
+.topbar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
+  margin: 12px 16px 0;
+  padding: 12px 20px;
+}
+
+/* Card / Section Glass */
+.card,
+.home-section,
+.chart-box,
+.pengumuman-item,
+.list-item,
+.table,
+.modal-content {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: #e5e7eb;
+}
+
+/* Quick Action items */
+.qa-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s, background 0.2s;
+}
+.qa-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-3px);
+}
+
+/* Tabel transparan */
+.table th, .table td {
+  border-color: rgba(255,255,255,0.08) !important;
+  color: #e5e7eb;
+}
+.table thead th {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Input & tombol */
+input, select, textarea {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: #e5e7eb !important;
+  border-radius: 10px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #ff8a3d, #ff5e62);
+  border: none;
+  box-shadow: 0 4px 15px rgba(255, 94, 98, 0.4);
+}
+
+/* Header Kiri Atas: Logo + Halo */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-left img {
+  width: 36px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.3));
+}
+.topbar-left .brand-text {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #fff;
+}
+.topbar-left .greeting {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+/* Tombol toggle sidebar */
+.sidebar-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.sidebar-toggle:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Hilangkan background putih bawaan halaman */
+.page, .home-section, .box-list {
+  background: transparent !important;
+}
+
+/* Perbaiki teks yang gelap agar terbaca di dark glass */
+h1, h2, h3, h4, p, label, span, small, td, th {
+  color: #e5e7eb;
+}
+.section-title { color: #fff !important; }
