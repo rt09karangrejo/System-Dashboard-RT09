@@ -168,6 +168,7 @@ function showDashboard() {
   
   const homeMenu = document.querySelector('[data-page="home"]');
   if(homeMenu) homeMenu.click();
+   terapkanFotoProfil();
 }
   // ==========================================
   // KODE PAKSA BUKA PENGADUAN DILETAKKAN DI SINI
@@ -1634,9 +1635,81 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => tooltip.style.opacity = '1', 10);
     });
 
-    li.addEventListener('mouseleave', () => {
-      tooltip.style.opacity = '0';
-      setTimeout(() => tooltip.style.display = 'none', 150);
-    });
-  });
+    let hideTimer;
+li.addEventListener('mouseenter', () => {
+  clearTimeout(hideTimer);
+  // ... tampilkan tooltip ...
 });
+li.addEventListener('mouseleave', () => {
+  hideTimer = setTimeout(() => {
+    tip.style.opacity = '0';
+    setTimeout(() => tip.style.display = 'none', 150);
+  }, 300); // delay 300ms agar tidak langsung hilang
+  });
+  });
+  });
+  function bukaModalFoto() {
+  const modal = document.getElementById('modal-foto-profil');
+  const img = document.getElementById('preview-foto');
+  const saved = localStorage.getItem('fotoProfil_' + (sessionStorage.getItem('namaUser') || 'Admin'));
+  if (saved) {
+    img.src = saved;
+    img.style.display = 'block';
+  }
+  modal.classList.add('active');
+}
+
+document.getElementById('input-foto-profil')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    document.getElementById('preview-foto').src = ev.target.result;
+    document.getElementById('preview-foto').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+});
+
+async function simpanFotoProfil() {
+  const fileInput = document.getElementById('input-foto-profil');
+  const file = fileInput.files[0];
+  if (!file) return alert('Pilih foto terlebih dahulu!');
+
+  showLoading();
+  try {
+    // Upload ke Cloudinary (sama seperti pengumuman)
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', 'system_dashboard_rt09');
+
+    const res = await fetch('https://api.cloudinary.com/v1_1/chmayjcr/image/upload', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    if (!data.secure_url) throw new Error('Upload gagal');
+
+    const namaUser = sessionStorage.getItem('namaUser') || 'Admin';
+    localStorage.setItem('fotoProfil_' + namaUser, data.secure_url);
+    terapkanFotoProfil();
+    hideLoading();
+    showToast('Foto profil berhasil disimpan!');
+    closeModal('modal-foto-profil');
+  } catch (err) {
+    hideLoading();
+    console.error(err);
+    alert('Gagal upload foto profil.');
+  }
+}
+
+function terapkanFotoProfil() {
+  const namaUser = sessionStorage.getItem('namaUser') || 'Admin';
+  const url = localStorage.getItem('fotoProfil_' + namaUser);
+  const img = document.getElementById('sidebar-profile-img');
+  const icon = document.getElementById('sidebar-profile-icon');
+  if (url && img && icon) {
+    img.src = url;
+    img.style.display = 'block';
+    icon.style.display = 'none';
+  }
+}
