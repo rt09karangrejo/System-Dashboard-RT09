@@ -1201,122 +1201,39 @@ h1, h2, h3, h4, p, label, span, small, td, th {
 .sidebar.collapsed .logo {
   justify-content: center !important;
 }
-/* ===== FIX SIDEBAR COLLAPSE & LAYOUT ===== */
+/* ===== FIX LAYOUT: SIDEBAR & MAIN MENYESUAIKAN OTOMATIS ===== */
 #app-content {
-  display: flex;
-  width: 100%;
+  display: flex !important;
+  width: 100% !important;
   min-height: 100vh;
-  transition: all 0.3s ease;
-}
-
-.sidebar {
-  flex-shrink: 0;
-  width: 240px;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
   position: relative;
-  z-index: 100;
 }
 
-.main {
-  flex-grow: 1;
-  min-width: 0; /* Mencegah overflow saat sidebar mengecil */
-  transition: all 0.3s ease;
+/* Matikan fixed-position lama agar sidebar ikut alur flex */
+.sidebar {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+  flex: 0 0 240px;               /* lebar default 240px */
+  width: 240px !important;
+  margin: 0 !important;
+  transition: flex-basis 0.3s ease, width 0.3s ease, padding 0.3s ease;
 }
 
-/* Sembunyikan teks kategori & judul menu total saat collapsed */
 .sidebar.collapsed {
+  flex: 0 0 72px !important;     /* mengecil ke 72px */
   width: 72px !important;
   padding-left: 8px !important;
   padding-right: 8px !important;
 }
 
-.sidebar.collapsed .menu-category,
-.sidebar.collapsed .menu li span,
-.sidebar.collapsed .menu li::after {
-  /* teks menu & kategori hilang */
-  display: none !important;
-}
-
-/* Khusus tombol kategori benar-benar hilang (tidak menyisakan spasi) */
-.sidebar.collapsed .menu-category {
-  margin: 0 !important;
-  padding: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  visibility: hidden !important;
-  display: none !important;
-}
-
-/* Menu item saat collapsed: rata tengah, bulat, ikon saja */
-.sidebar.collapsed .menu li {
-  justify-content: center !important;
-  padding: 12px 0 !important;
-  margin: 4px 0 !important;
-  border-radius: 12px;
-  position: relative;
-}
-
-.sidebar.collapsed .menu li i {
-  margin-right: 0 !important;
-  font-size: 18px;
-}
-
-/* ===== TOOLTIP KOTAK KECIL FUTURISTIK SAAT HOVER DI MODE COLLAPSED ===== */
-.sidebar.collapsed .menu li[data-tooltip] {
-  overflow: visible;
-}
-
-.sidebar.collapsed .menu li[data-tooltip]:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%) translateX(10px);
-  background: rgba(20, 25, 40, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(255,255,255,0.1);
-  z-index: 9999;
-  pointer-events: none;
-  animation: tooltipFadeIn 0.2s ease forwards;
-}
-
-/* Segitiga panah kecil di kiri tooltip */
-.sidebar.collapsed .menu li[data-tooltip]:hover::before {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%) translateX(4px);
-  border-width: 6px;
-  border-style: solid;
-  border-color: transparent rgba(20, 25, 40, 0.85) transparent transparent;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-@keyframes tooltipFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-50%) translateX(0px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-50%) translateX(10px);
-  }
-}
-
-/* Pastikan sidebar normal tetap menampilkan teks */
-.sidebar:not(.collapsed) .menu li span {
-  display: inline !important;
-}
-.sidebar:not(.collapsed) .menu-category {
-  display: block !important;
+/* Konten utama tidak boleh punya margin-left statis */
+.main {
+  flex: 1 1 auto !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  min-width: 0;
+  transition: all 0.3s ease;
 }
