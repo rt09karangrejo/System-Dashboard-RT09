@@ -1733,3 +1733,152 @@ textarea, input[type="text"] {
 textarea::placeholder, input::placeholder {
   color: #94a3b8 !important;
 }
+/* ===================================================== */
+/* MODAL KONFIRMASI LOGOUT (GLASS)                       */
+/* ===================================================== */
+#modal-logout.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#modal-logout.modal.active {
+  display: flex;
+}
+
+.logout-modal-content {
+  background: rgba(30, 30, 40, 0.72) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255,255,255,0.05) !important;
+  padding: 30px 28px !important;
+  max-width: 380px !important;
+  width: 100% !important;
+  text-align: center !important;
+  color: #f1f5f9 !important;
+  animation: logoutPop 0.25s ease-out;
+}
+
+@keyframes logoutPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.logout-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.08));
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+}
+.logout-icon i {
+  font-size: 28px;
+  color: #ef4444 !important;
+}
+
+.logout-modal-content h3 {
+  color: #ffffff !important;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.logout-desc {
+  color: #cbd5e1 !important;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.logout-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-logout-tidak,
+.btn-logout-iya {
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  flex: 1;
+  max-width: 140px;
+}
+
+.btn-logout-tidak {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.btn-logout-tidak:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-logout-iya {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.45);
+}
+.btn-logout-iya:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.65);
+}
+/* ===== TOMBOL LOGOUT DENGAN TEKS ===== */
+.btn-logout {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  color: #ef4444 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-logout i {
+  font-size: 15px !important;
+  color: #ef4444 !important;
+}
+
+.btn-logout span {
+  color: #ef4444 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.btn-logout:hover {
+  background: rgba(239, 68, 68, 0.25) !important;
+  border-color: rgba(239, 68, 68, 0.75) !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+/* Sembunyikan teks di layar sangat kecil agar topbar tidak penuh */
+@media (max-width: 600px) {
+  .btn-logout span {
+    display: none;
+  }
+}

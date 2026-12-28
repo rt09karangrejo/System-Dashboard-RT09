@@ -104,6 +104,7 @@
     <!-- Ikon profil dipindah ke sidebar, jadi di sini dihapus -->
     <button class="btn-logout" onclick="logout()" title="Logout" style="background: transparent; border: none; color: #ef4444; font-size: 20px; cursor: pointer; padding: 5px;">
       <i class="fas fa-sign-out-alt"></i>
+      <span>Sign Out</span>
     </button>
   </div>
 </header>
@@ -805,6 +806,20 @@
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('modal-foto-profil')">Batal</button>
       <button class="btn-primary" onclick="simpanFotoProfil()">Simpan</button>
+    </div>
+  </div>
+</div>
+<!-- ===== MODAL KONFIRMASI LOGOUT (GLASS) ===== -->
+<div id="modal-logout" class="modal">
+  <div class="modal-content logout-modal-content">
+    <div class="logout-icon">
+      <i class="fas fa-sign-out-alt"></i>
+    </div>
+    <h3>Konfirmasi Keluar</h3>
+    <p class="logout-desc">Apakah Anda yakin ingin keluar dari sistem?</p>
+    <div class="logout-actions">
+      <button class="btn-logout-tidak" onclick="closeModal('modal-logout')">Tidak</button>
+      <button class="btn-logout-iya" onclick="konfirmasiLogout()">Iya, Keluar</button>
     </div>
   </div>
 </div>

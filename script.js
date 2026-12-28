@@ -128,12 +128,21 @@ function login() {
 }
 
 function logout() {
-  if (confirm('Yakin ingin keluar?')) {
-    window.fbSignOut(window.fbAuth).then(() => {
-      sessionStorage.removeItem('isLoggedIn');
-      location.reload(); 
-    });
+  const modal = document.getElementById('modal-logout');
+  if (modal) {
+    modal.classList.add('active');
+  } else {
+    // fallback jika modal belum ada
+    if (confirm('Yakin ingin keluar?')) konfirmasiLogout();
   }
+}
+
+function konfirmasiLogout() {
+  window.fbSignOut(window.fbAuth).then(() => {
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('namaUser');
+    location.reload();
+  });
 }
 
 function showDashboard() {
