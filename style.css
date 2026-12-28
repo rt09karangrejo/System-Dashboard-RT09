@@ -1288,32 +1288,6 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   overflow: visible !important;
 }
 
-/* Panah kecil di kiri tooltip */
-.sidebar.collapsed .menu li[data-tooltip]:hover::before {
-  content: '';
-  position: absolute;
-  left: calc(100% + 4px);
-  top: 50%;
-  transform: translateY(-50%);
-  border-width: 7px;
-  border-style: solid;
-  border-color: transparent rgba(15, 23, 42, 0.95) transparent transparent;
-  z-index: 99999;
-  pointer-events: none;
-  animation: tooltipPop 0.18s ease-out forwards;
-}
-
-@keyframes tooltipPop {
-  from {
-    opacity: 0;
-    transform: translateY(-50%) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-  }
-}
-
 /* Tooltip JANGAN muncul saat sidebar belum collapsed */
 .sidebar:not(.collapsed) .menu li[data-tooltip]::after,
 .sidebar:not(.collapsed) .menu li[data-tooltip]::before {
@@ -1347,27 +1321,6 @@ h1, h2, h3, h4, p, label, span, small, td, th {
 .sidebar.collapsed .menu li span,
 .sidebar.collapsed .menu-category {
   display: none !important;
-}
-
-/* Panah kecil di kiri tooltip (seperti awan/balon) */
-.sidebar.collapsed .menu li[data-tooltip]:hover::before {
-  content: '';
-  position: absolute;
-  left: calc(100% + 3px);
-  top: 50%;
-  transform: translateY(-50%);
-  border-width: 7px;
-  border-style: solid;
-  border-color: transparent rgba(15, 23, 42, 0.96) transparent transparent;
-  z-index: 99999;
-  pointer-events: none;
-  display: block !important;
-}
-
-/* Animasi muncul */
-@keyframes tooltipPop {
-  from { opacity: 0; transform: translateY(-50%) scale(0.85); }
-  to   { opacity: 1; transform: translateY(-50%) scale(1); }
 }
 
 /* Tooltip tidak muncul saat sidebar terbuka (unhide) */
