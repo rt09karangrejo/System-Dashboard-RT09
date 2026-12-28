@@ -1414,48 +1414,12 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   margin: 0 !important;
   font-size: 18px;
 }
-
-/* 5. Tooltip bubble di kanan ikon saat collapsed */
-.sidebar.collapsed .menu li[data-tooltip]:hover::after {
-  content: attr(data-tooltip) !important;
-  position: absolute !important;
-  left: calc(100% + 12px) !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  background: rgba(15, 23, 42, 0.96) !important;
-  color: #fff !important;
-  padding: 7px 12px !important;
-  border-radius: 10px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  white-space: nowrap !important;
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(56,189,248,0.35) !important;
-  z-index: 99999 !important;
-  pointer-events: none !important;
-  display: block !important;
-}
-
-.sidebar.collapsed .menu li[data-tooltip]:hover::before {
-  content: '' !important;
-  position: absolute !important;
-  left: calc(100% + 2px) !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  border-width: 6px !important;
-  border-style: solid !important;
-  border-color: transparent rgba(15, 23, 42, 0.96) transparent transparent !important;
-  z-index: 99999 !important;
-  pointer-events: none !important;
-  display: block !important;
-}
-
-/* 6. Pastikan sidebar & menu tidak memotong tooltip */
+/* 5. Pastikan sidebar & menu tidak memotong tooltip */
 .sidebar, .sidebar .menu {
   overflow: visible !important;
 }
 
-/* 7. Konten utama menyesuaikan lebar sidebar */
+/* 6. Konten utama menyesuaikan lebar sidebar */
 #app-content {
   display: flex !important;
   width: 100% !important;
@@ -1475,4 +1439,25 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   flex: 1 1 auto !important;
   margin-left: 0 !important;
   min-width: 0;
+}
+
+/* ===== SIDEBAR COLLAPSED DASAR (TANPA TOOLTIP CSS) ===== */
+.sidebar.collapsed .menu li span,
+.sidebar.collapsed .menu-category {
+  display: none !important;
+}
+
+.sidebar.collapsed .menu li {
+  position: relative;
+  overflow: visible !important;
+  justify-content: center;
+  padding: 12px 0;
+  margin: 4px 0;
+  border-radius: 12px;
+}
+
+.sidebar.collapsed .menu li:hover {
+  background: rgba(56, 189, 248, 0.18) !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  border-radius: 12px;
 }
