@@ -1429,3 +1429,144 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
   border-radius: 12px;
 }
+/* ===================================================== */
+/* FINAL FIX: SIDEBAR, TOGGLE, MENU, TOOLTIP             */
+/* ===================================================== */
+
+/* 1. Pastikan tombol toggle selalu terlihat */
+.sidebar .logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 12px !important;
+  gap: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.sidebar-toggle {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 2. Hilangkan kotak/border aneh pada menu item */
+.sidebar .menu li {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 3. Tooltip HANYA muncul saat collapsed & hover */
+.sidebar:not(.collapsed) .menu li::after,
+.sidebar:not(.collapsed) .menu li::before {
+  content: none !important;
+  display: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* 4. Saat collapsed: sembunyikan teks, tampilkan ikon saja */
+.sidebar.collapsed {
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+.sidebar.collapsed .menu li span,
+.sidebar.collapsed .menu-category {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sidebar.collapsed .menu li {
+  justify-content: center !important;
+  padding: 12px 0 !important;
+  margin: 4px 0 !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+.sidebar.collapsed .menu li i {
+  margin: 0 !important;
+  font-size: 18px;
+}
+
+/* 5. Tooltip bubble di kanan ikon saat collapsed */
+.sidebar.collapsed .menu li[data-tooltip]:hover::after {
+  content: attr(data-tooltip) !important;
+  position: absolute !important;
+  left: calc(100% + 12px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(15, 23, 42, 0.96) !important;
+  color: #fff !important;
+  padding: 7px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  border: 1px solid rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(56,189,248,0.35) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+.sidebar.collapsed .menu li[data-tooltip]:hover::before {
+  content: '' !important;
+  position: absolute !important;
+  left: calc(100% + 2px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border-width: 6px !important;
+  border-style: solid !important;
+  border-color: transparent rgba(15, 23, 42, 0.96) transparent transparent !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+/* 6. Pastikan sidebar & menu tidak memotong tooltip */
+.sidebar, .sidebar .menu {
+  overflow: visible !important;
+}
+
+/* 7. Konten utama menyesuaikan lebar sidebar */
+#app-content {
+  display: flex !important;
+  width: 100% !important;
+}
+
+.sidebar {
+  flex: 0 0 240px;
+  width: 240px !important;
+  transition: flex-basis 0.3s ease, width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  flex: 0 0 72px !important;
+}
+
+.main {
+  flex: 1 1 auto !important;
+  margin-left: 0 !important;
+  min-width: 0;
+}
