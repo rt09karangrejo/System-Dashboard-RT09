@@ -180,8 +180,19 @@ button.btn-login:hover {
   padding: 12px 20px; cursor: pointer; transition: 0.3s;
   display: flex; align-items: center; gap: 12px; font-size: 14px;
 }
-.sidebar .menu li:hover, .sidebar .menu li.active {
-  background: #334155; border-left: 3px solid #38bdf8;
+/* ===== FIX SIDEBAR MENU HOVER ===== */
+.sidebar .menu li:hover,
+.sidebar .menu li.active {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #ffffff !important;
+  border-left: 3px solid #38bdf8 !important;
+}
+
+.sidebar .menu li:hover span,
+.sidebar .menu li:hover i,
+.sidebar .menu li.active span,
+.sidebar .menu li.active i {
+  color: #ffffff !important;
 }
 
 /* Main Content */
@@ -1492,28 +1503,37 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   font-weight: 700 !important;
 }
 
-/* Judul item di list (judul pengumuman, surat) */
+/* ===== FIX LIST PENGUMUMAN & SURAT ===== */
 .pengumuman-item h4,
 .list-content h4,
-.list-item h4,
-.list-content strong,
-.pengumuman-item p,
-.list-content p {
-  color: #f8fafc !important;
+.list-item h4 {
+  color: #ffffff !important;
+  font-weight: 600 !important;
 }
-
-/* Tanggal / small */
+.pengumuman-item p,
+.list-content p,
+.list-item p {
+  color: #e2e8f0 !important;
+}
 .pengumuman-item small,
 .list-content small,
-small {
+.list-item small {
   color: #cbd5e1 !important;
 }
 
-/* Angka statistik di card (Total Warga, Iuran, dll) */
+/* ===== FIX ANGKA & TEKS CARD ===== */
 .card h3,
 .card h3 span,
-.card p {
+.card p,
+#lap-pemasukan,
+#lap-pengeluaran,
+#lap-saldo,
+#total-warga,
+#total-kk,
+#total-iuran,
+#belum-bayar {
   color: #ffffff !important;
+  font-weight: 700 !important;
 }
 
 /* Teks di tabel */
@@ -1533,7 +1553,7 @@ small {
 
 /* Tombol tetap terbaca */
 .btn-primary, .btn-primary * {
-  color: #fff !important;
+  color: #ffffff !important;
 }
 .btn-secondary, .btn-secondary * {
   color: #1e293b !important;
@@ -1566,4 +1586,73 @@ textarea::placeholder {
 }
 .topbar .brand-text {
   color: #ffffff !important;
+}
+/* ===== FIX HOVER TABEL: BACKGROUND TETAP GELAP, TEKS PUTIH ===== */
+.table tr:hover,
+#table-warga tbody tr:hover,
+#table-kk tbody tr:hover,
+#table-iuran tbody tr:hover,
+#table-surat tbody tr:hover,
+#table-pengaduan tbody tr:hover {
+  background: rgba(56, 189, 248, 0.12) !important;
+}
+
+.table tr:hover td,
+#table-warga tbody tr:hover td,
+#table-kk tbody tr:hover td,
+#table-iuran tbody tr:hover td,
+#table-surat tbody tr:hover td,
+#table-pengaduan tbody tr:hover td {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* Pastikan td tidak punya background putih bawaan */
+.table td,
+.data-table td {
+  background: transparent !important;
+  color: #f1f5f9 !important;
+}
+
+/* Header tabel */
+.table th,
+.data-table th {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+/* ===== FIX KOTAK PENGADUAN & FORM DI HOME ===== */
+.home-section div[style*="background: #f8fafc"],
+.home-section div[style*="background:#f8fafc"] {
+  background: rgba(30, 41, 59, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f1f5f9 !important;
+}
+
+.home-section div[style*="background: #f8fafc"] p,
+.home-section div[style*="background:#f8fafc"] p {
+  color: #f1f5f9 !important;
+}
+
+/* Kotak deskripsi/tanggapan pengaduan */
+.pengaduan-item,
+.pengaduan-desc,
+.list-item div[style*="background"] {
+  background: rgba(30, 41, 59, 0.5) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Teks deskripsi pengaduan */
+.list-item p,
+.list-item small,
+.list-item strong {
+  color: #e2e8f0 !important;
+}
+
+/* Input/textarea di pengaduan */
+textarea, input[type="text"] {
+  color: #f1f5f9 !important;
+}
+textarea::placeholder, input::placeholder {
+  color: #94a3b8 !important;
 }
