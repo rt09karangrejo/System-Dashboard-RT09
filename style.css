@@ -1288,29 +1288,6 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   overflow: visible !important;
 }
 
-/* Tooltip tetap muncul selama pointer di area li, dan beri delay saat hilang */
-.sidebar.collapsed .menu li[data-tooltip]:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(15, 23, 42, 0.96);
-  color: #fff;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(56,189,248,0.35);
-  z-index: 999999;
-  pointer-events: none;
-  display: block;
-  opacity: 1;
-  transition: opacity 0.25s ease 0.3s; /* delay 0.3 detik saat hilang */
-}
-
 /* Panah kecil di kiri tooltip */
 .sidebar.collapsed .menu li[data-tooltip]:hover::before {
   content: '';
@@ -1370,30 +1347,6 @@ h1, h2, h3, h4, p, label, span, small, td, th {
 .sidebar.collapsed .menu li span,
 .sidebar.collapsed .menu-category {
   display: none !important;
-}
-
-/* Tooltip utama (kotak kecil di kanan ikon) */
-.sidebar.collapsed .menu li[data-tooltip]:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: calc(100% + 14px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(15, 23, 42, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(56, 189, 248, 0.35);
-  z-index: 99999;
-  pointer-events: none;
-  display: block !important;
-  animation: tooltipPop 0.18s ease-out forwards;
 }
 
 /* Panah kecil di kiri tooltip (seperti awan/balon) */

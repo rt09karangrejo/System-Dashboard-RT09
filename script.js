@@ -1713,3 +1713,48 @@ function terapkanFotoProfil() {
     icon.style.display = 'none';
   }
 }
+// ===== TOOLTIP JS STABIL =====
+document.addEventListener('DOMContentLoaded', () => {
+  const tip = document.createElement('div');
+  tip.id = 'tooltip-js';
+  tip.style.cssText = `
+    position: fixed;
+    background: rgba(15, 23, 42, 0.96);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 14px rgba(56,189,248,0.35);
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    display: none;
+  `;
+  document.body.appendChild(tip);
+
+  document.querySelectorAll('.sidebar .menu li[data-page]').forEach(li => {
+    li.addEventListener('mouseenter', () => {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar || !sidebar.classList.contains('collapsed')) return;
+      const text = li.getAttribute('data-tooltip') || li.querySelector('span')?.innerText;
+      if (!text) return;
+
+      const r = li.getBoundingClientRect();
+      tip.innerText = text;
+      tip.style.display = 'block';
+      tip.style.left = (r.right + 14) + 'px';
+      tip.style.top = (r.top + r.height / 2) + 'px';
+      tip.style.transform = 'translateY(-50%)';
+      requestAnimationFrame(() => { tip.style.opacity = '1'; });
+    });
+
+    li.addEventListener('mouseleave', () => {
+      tip.style.opacity = '0';
+      setTimeout(() => { tip.style.display = 'none'; }, 120);
+    });
+  });
+});
