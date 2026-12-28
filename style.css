@@ -444,25 +444,86 @@ button.btn-login:hover {
 .list-content p { font-size: 13px; color: #64748b; margin-bottom: 6px; }
 .list-content small { font-size: 11px; color: #94a3b8; }  
 
-/* ================= HALAMAN SURAT ================= */
+/* ================= HALAMAN SURAT (GLASS) ================= */
 .form-surat-container {
   display: grid;
-  grid-template-columns: 1fr 1fr; 
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
+  background: transparent !important;
 }
-.form-surat-input {
-  background: #fff; padding: 20px; border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-}
-.form-surat-input label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
-.form-surat-input input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 8px; }
 
+/* Kotak input kiri - GLASS */
+.form-surat-input {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--glass-shadow) !important;
+  padding: 20px !important;
+  color: #f1f5f9 !important;
+}
+
+.form-surat-input h3 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.form-surat-input label {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  display: block !important;
+  margin-bottom: 6px !important;
+  font-size: 13px;
+}
+
+.form-surat-input input,
+.form-surat-input select,
+.form-surat-input textarea {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  width: 100% !important;
+  margin-bottom: 15px !important;
+}
+
+.form-surat-input input::placeholder,
+.form-surat-input textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.form-surat-input select option {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.form-surat-input .btn-secondary {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.form-surat-input .btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* PREVIEW SURAT (tetap putih kertas) */
 .preview-surat {
-  display: none; 
-  background: #fff; padding: 40px; border-radius: 12px;
+  display: none;
+  background: #fff !important;
+  padding: 40px;
+  border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   font-family: 'Times New Roman', Times, serif;
-  color: #000;
+  color: #000 !important;
+}
+.preview-surat * {
+  color: #000 !important;
 }
 .kop-surat { display: flex; align-items: center; gap: 20px; text-align: center; justify-content: center; }
 .kop-text h3 { font-size: 18px; margin: 0; }
