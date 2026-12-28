@@ -1273,26 +1273,32 @@ h1, h2, h3, h4, p, label, span, small, td, th {
 .sidebar.collapsed .logo {
   justify-content: center !important;
 }
+
+/* Kunci tinggi aplikasi = tinggi layar, jangan ikut scroll body */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 /* ===== FIX LAYOUT: SIDEBAR & MAIN MENYESUAIKAN OTOMATIS ===== */
 #app-content {
   display: flex !important;
   width: 100% !important;
-  min-height: 100vh;
-  position: relative;
+  height: 100vh !important;
+  overflow: hidden !important;
 }
 
-/* Matikan fixed-position lama agar sidebar ikut alur flex */
+/* Sidebar tetap di tempat, tingginya setinggi layar */
 .sidebar {
-  position: relative !important;
-  left: auto !important;
-  top: auto !important;
-  height: auto !important;
-  min-height: 100vh;
-  flex: 0 0 240px;               /* lebar default 240px */
-  width: 240px !important;
-  margin: 0 !important;
-  transition: flex-basis 0.3s ease, width 0.3s ease, padding 0.3s ease;
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  flex: 0 0 240px;
+  overflow-y: auto !important; /* kalau menu sidebar panjang, sidebar sendiri bisa scroll */
+  overflow-x: visible !important;
 }
+
 
 .sidebar.collapsed {
   flex: 0 0 72px !important;     /* mengecil ke 72px */
@@ -1301,14 +1307,18 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   padding-right: 8px !important;
 }
 
-/* Konten utama tidak boleh punya margin-left statis */
+/* Konten utama scroll sendiri di dalam */
 .main {
   flex: 1 1 auto !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
   margin-left: 0 !important;
-  padding-left: 0 !important;
   min-width: 0;
-  transition: all 0.3s ease;
+  padding: 16px 20px !important;
+  box-sizing: border-box;
 }
+
 /* ===== FIX POSISI JUDUL HOM & SPASI ===== */
 .main {
   padding: 16px 20px !important;
@@ -1325,11 +1335,17 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   z-index: 2;
 }
 
-/* Pastikan topbar tidak menumpuk judul */
+/* Pastikan topbar tetap nyaman di dalam main */
 .topbar {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 12px !important;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* ===== TOOLTIP JS TETAP DI ATAS ===== */
+#tooltip-js {
+  position: fixed !important;
+  z-index: 999999 !important;
 }
 
 /* ===== FIX TOOLTIP SAAT COLLAPSED (HANYA SEMBUNYIKAN SPAN, BUKAN ::after) ===== */
