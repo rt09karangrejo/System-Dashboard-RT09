@@ -1461,3 +1461,109 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
   border-radius: 12px;
 }
+/* ===================================================== */
+/* FIX WARNA TEKS GELAP DI GLASS DASHBOARD (PUTIH TERANG) */
+/* ===================================================== */
+
+/* Semua teks di halaman & section jadi putih */
+.page, .page *,
+.home-section *,
+.pengumuman-item *,
+.list-item *,
+.card *,
+.chart-box *,
+.table *,
+.modal-content * {
+  color: #f1f5f9 !important;
+}
+
+/* Judul utama halaman (Pengumuman, Laporan Keuangan, Home, dll) */
+.page > h2,
+.main > h2,
+.main > section > h2 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Judul section (Quick Action, Monthly Poster Campaign, Pengumuman RT, dll) */
+.section-title,
+.section-title i {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Judul item di list (judul pengumuman, surat) */
+.pengumuman-item h4,
+.list-content h4,
+.list-item h4,
+.list-content strong,
+.pengumuman-item p,
+.list-content p {
+  color: #f8fafc !important;
+}
+
+/* Tanggal / small */
+.pengumuman-item small,
+.list-content small,
+small {
+  color: #cbd5e1 !important;
+}
+
+/* Angka statistik di card (Total Warga, Iuran, dll) */
+.card h3,
+.card h3 span,
+.card p {
+  color: #ffffff !important;
+}
+
+/* Teks di tabel */
+.table th,
+.table td {
+  color: #f1f5f9 !important;
+}
+
+/* Teks di dalam badge tetap kontras */
+.badge {
+  color: #fff !important;
+}
+.badge-success { background: #10b981 !important; color: #fff !important; }
+.badge-danger  { background: #ef4444 !important; color: #fff !important; }
+.badge-warning { background: #f59e0b !important; color: #fff !important; }
+.badge-primary { background: #3b82f6 !important; color: #fff !important; }
+
+/* Tombol tetap terbaca */
+.btn-primary, .btn-primary * {
+  color: #fff !important;
+}
+.btn-secondary, .btn-secondary * {
+  color: #1e293b !important;
+}
+.btn-logout, .btn-logout i {
+  color: #ef4444 !important;
+}
+
+/* Form input & label di modal / halaman */
+.modal-content label,
+.form-surat-input label {
+  color: #f1f5f9 !important;
+}
+input, select, textarea {
+  color: #f1f5f9 !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Judul di modal */
+.modal-content h3 {
+  color: #ffffff !important;
+}
+
+/* Topbar text */
+.topbar, .topbar * {
+  color: #f1f5f9 !important;
+}
+.topbar .brand-text {
+  color: #ffffff !important;
+}
