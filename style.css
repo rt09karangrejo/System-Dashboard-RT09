@@ -1274,18 +1274,41 @@ h1, h2, h3, h4, p, label, span, small, td, th {
   justify-content: center !important;
 }
 
-/* Kunci tinggi aplikasi = tinggi layar, jangan ikut scroll body */
+/* ===================================================== */
+/* FIX TOPBAR TETAP DI ATAS SAAT SCROLL (PASTI JALAN)    */
+/* ===================================================== */
+
+/* 1. Pastikan hanya .main yang scroll */
 html, body {
   height: 100%;
-  overflow: hidden;
+  overflow: hidden !important;
 }
 
-/* ===== FIX LAYOUT: SIDEBAR & MAIN MENYESUAIKAN OTOMATIS ===== */
 #app-content {
-  display: flex !important;
-  width: 100% !important;
   height: 100vh !important;
   overflow: hidden !important;
+  display: flex !important;
+}
+
+.main {
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  padding-top: 12px !important;
+}
+
+/* 2. Topbar menempel di atas area scroll .main */
+.main .topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 999 !important;
+  background: rgba(20, 24, 38, 0.92) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
+  margin-bottom: 16px !important;
 }
 
 /* Sidebar tetap di tempat, tingginya setinggi layar */
